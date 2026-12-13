@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[2.4.2] - 2026-12-13](#242---2026-12-13)
 - [[2.4.1] - 2026-11-13](#241---2026-11-13)
 - [[2.4.0] - 2026-11-10](#240---2026-11-10)
 - [[2.3.2] - 2026-11-01](#232---2026-11-01)
@@ -39,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6: `composer.json` allows PHP below 8.7 (was below 8.6). CI adds a forward-compatibility workflow with a
@@ -59,6 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI: the coverage run is now `composer test-coverage-100` (new script, `.scripts/check-coverage.php`), so a pull request that drops statement or element coverage below **100%** fails the build; before, nothing in CI checked a threshold. The suite is already at 100%.
 - Demo: Symfony 8.2.
+
+[2.4.2]: https://github.com/nowo-tech/ControllerKitBundle/releases/tag/v2.4.2
 
 ## [2.4.1] - 2026-11-13
 
