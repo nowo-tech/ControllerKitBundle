@@ -40,6 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable
+  (`default_route` is wiring, `downloads.no_store` is a security control, the CSV options are container parameters read by
+  a controller trait that has no service to ask), so the bundle has no settings port and no `runtime_settings` option;
+  `csvDownload(delimiter:, bom:)` already takes a per-call value from the host's own store. No code change.
+
 ### Changed
 
 - Dependency updates (2026-12) and the code/test fixes the new tool versions require; no runtime change.
