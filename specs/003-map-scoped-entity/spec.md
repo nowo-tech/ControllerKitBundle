@@ -5,7 +5,7 @@
 **Status**: Implemented (v2.2.0; finder SPI v2.4.0; exact re-check v2.4.1)  
 
 **Package**: `nowo-tech/controller-kit-bundle`  
-**Origin**: Symfony Beacon `docs/ops/KIT-EXTRACTION.md` row #22 — extraction of the host `App\Project\Http\MapProjectScoped` + `ProjectScopedEntityValueResolver` (Beacon spec 136, DUP-SCOPE).  
+**Origin**: the host application `docs/ops/KIT-EXTRACTION.md` row #22 — extraction of the host `App\Project\Http\MapProjectScoped` + `ProjectScopedEntityValueResolver` (host application spec 136, DUP-SCOPE).  
 **Code inventory**: [`../001-baseline/code-inventory.md`](../001-baseline/code-inventory.md)
 
 ---
@@ -51,9 +51,9 @@ Add a controller argument attribute `Attribute\MapScopedEntity` and its targeted
 
 ---
 
-## Mapping from the Beacon host
+## Mapping from the original host
 
-| Beacon | Bundle |
+| Host | Bundle |
 | --- | --- |
 | `#[MapProjectScoped]` (`{id}` uuid under `{projectId}` uuid) | `#[MapScopedEntity(parent: 'project', parentField: 'uuid', field: 'uuid')]` |
 | `#[MapProjectScoped(id: 'groupAccessId')]` | `#[MapScopedEntity(parent: 'project', parentField: 'uuid', id: 'groupAccessId', field: 'uuid')]` |
@@ -62,7 +62,7 @@ Add a controller argument attribute `Attribute\MapScopedEntity` and its targeted
 
 Or keep the host name: `final class MapProjectScoped extends MapScopedEntity` whose constructor calls `parent::__construct(parent: 'project', parentId: $project, parentField: 'uuid', id: $id, field: $field)`; the host resolver class can then be deleted.
 
-Differences: parameters are typed from the mapped field types (Beacon bound untyped strings); malformed identifiers are 404 instead of a DBAL error; nullable arguments are supported; mapping errors are reported with explicit messages.
+Differences: parameters are typed from the mapped field types (the host bound untyped strings); malformed identifiers are 404 instead of a DBAL error; nullable arguments are supported; mapping errors are reported with explicit messages.
 
 ## Other hosts
 

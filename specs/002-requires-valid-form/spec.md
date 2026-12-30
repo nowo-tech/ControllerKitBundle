@@ -5,7 +5,7 @@
 **Status**: Implemented (v2.1.0)  
 
 **Package**: `nowo-tech/controller-kit-bundle`  
-**Origin**: Symfony Beacon spec 137 (FR-002, KIT-REQUIRE-VALID-FORM) — extraction of the host `App\Shared\Controller\RequiresValidFormTrait`.  
+**Origin**: host application spec 137 (FR-002, KIT-REQUIRE-VALID-FORM) — extraction of the host `App\Shared\Controller\RequiresValidFormTrait`.  
 **Code inventory**: [`../001-baseline/code-inventory.md`](../001-baseline/code-inventory.md)
 
 ---
@@ -48,7 +48,7 @@ Add `Controller\RequiresValidFormTrait` next to `RedirectToRefererTrait` / `Safe
 
 ---
 
-## Differences from the Beacon host trait
+## Differences from the host trait
 
 - `acceptSubmittedRoleForm($form, $flash)` is generalised to `acceptSubmittedForm($form, $field, $flash)` (no default field or flash key).
 - The host checked `_token` child validity only; Symfony's CSRF listener adds the error to the root form, so the kit also detects that error by its `CsrfToken` cause.
