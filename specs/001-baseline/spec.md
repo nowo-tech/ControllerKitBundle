@@ -6,7 +6,8 @@
 
 **Package**: `nowo-tech/controller-kit-bundle`  
 **Configuration root**: `nowo_controller_kit`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Workflow**: [Spec-driven development](../../docs/SPEC-DRIVEN-DEVELOPMENT.md)
 
 ---
 
@@ -54,9 +55,27 @@ Small Symfony bundle of controller helpers: safe redirect to the HTTP Referer wi
 
 ---
 
+## Key entities
+
+The bundle stores no data and defines no entities. Its units are controller traits (redirect to referer, safe forward, form guard, downloads), the `#[MapScopedEntity]` attribute with its value resolver and finders, and the download response classes.
+
+## Assumptions
+
+- The host application is a Symfony application on the versions of `composer.json` (PHP `>=8.2 <8.7`, Symfony `^7.0 || ^8.0`).
+- `RedirectToRefererTrait` and `SafeForwardTrait` are used in controllers that can redirect and forward (for example `AbstractController`).
+- `RequiresValidFormTrait` needs `symfony/form` and `symfony/security-core` in the application; `#[MapScopedEntity]` needs Doctrine ORM unless a finder of the application serves the class.
+
+## Non-goals
+
+- Authentication and authorization of the controllers: the host application owns them.
+- Routes, controllers, templates or persistence of its own.
+- Owner checks inside a custom `ScopedEntityFinderInterface`: the finder must filter by the owner.
+
+---
+
 ## Success Criteria
 
-- **SC-001**: **15/15** production sources mapped in inventory (incl. root `NowoControllerKitBundle.php`).
+- **SC-001**: **17/17** production sources mapped in inventory (incl. root `NowoControllerKitBundle.php`).
 - **SC-002**: PHPUnit reports 100% line coverage on `src/`.
 - **SC-003**: `composer qa` passes.
 
